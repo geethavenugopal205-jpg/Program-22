@@ -1,0 +1,36 @@
+class Solution:
+    # Function to detect cycle in a directed graph.
+    def isCyclic(self, V: int, edges: list[list[int]]) -> bool:
+        # 1. Build Adjacency List
+        adj = [[] for _ in range(V)]
+        for u, v in edges:
+            adj[u].append(v)
+            
+        visited = [False] * V
+        pathVis = [False] * V # Recursion stack tracker
+        
+        def dfs(u):
+            visited[u] = True
+            pathVis[u] = True
+            
+            for v in adj[u]:
+                # If neighbor not visited, recurse
+                if not visited[v]:
+                    if dfs(v):
+                        return True
+                # If neighbor is in current recursion stack, cycle found!
+                elif pathVis[v]:
+                    return True
+            
+            # Backtracking: remove node from recursion stack
+            pathVis[u] = False
+            return False
+
+        # Check every component
+        for i in range(V):
+            if not visited[i]:
+                if dfs(i):
+                    return True
+        
+        return False
+        
